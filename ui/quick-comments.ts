@@ -78,7 +78,7 @@ let paletteElement: HTMLElement | null = null;
  */
 export async function loadTemplates(): Promise<void> {
   try {
-    const result = await chrome.storage.local.get('cra-comment-templates');
+    const result = await chrome.storage.local.get<Record<string, CommentTemplate[]>>('cra-comment-templates');
     if (result['cra-comment-templates']) {
       templates = result['cra-comment-templates'];
     }

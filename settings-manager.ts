@@ -82,7 +82,7 @@ export class SettingsManager {
     if (this.initialized) return;
 
     try {
-      const stored = await chrome.storage.local.get(this.storageKey);
+      const stored = await chrome.storage.local.get<Record<string, Partial<ExtensionSettings>>>(this.storageKey);
       if (stored[this.storageKey]) {
         this.cache = { ...DEFAULT_SETTINGS, ...stored[this.storageKey] };
       } else {
@@ -379,7 +379,7 @@ export class SettingsManager {
   onChange(callback: (settings: ExtensionSettings) => void): void {
     chrome.storage.local.onChanged.addListener((changes: { [key: string]: chrome.storage.StorageChange }) => {
       if (changes[this.storageKey]) {
-        const newSettings = changes[this.storageKey].newValue;
+        const newSettings = changes[this.storageKey].newValue as ExtensionSettings | undefined;
         if (newSettings) {
           this.cache = newSettings;
           callback(newSettings);

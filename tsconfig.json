@@ -14,7 +14,10 @@
     "sourceMap": false,
     "resolveJsonModule": true,
     "allowJs": true,
-    "checkJs": false
+    "checkJs": false,
+    // TypeScript 7 no longer auto-includes @types/* ambient globals unless
+    // listed here; without this, chrome.* is "Cannot find name 'chrome'".
+    "types": ["chrome"]
   },
   "include": [
     "*.ts",
