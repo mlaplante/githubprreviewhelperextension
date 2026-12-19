@@ -163,7 +163,11 @@ async function cleanupInlineComments(octokit, owner, repo, prNumber) {
     owner, repo, pull_number: prNumber,
   });
 
-  const stale = existing.filter(c => c.body?.includes(INLINE_MARKER));
+  // Only this action's own (bot) comments: a person quoting the marker in a
+  // review comment must not have their comment deleted.
+  const stale = existing.filter(c =>
+    c.user?.type === 'Bot' && c.body?.includes(INLINE_MARKER),
+  );
   core.info(`Deleting ${stale.length} stale inline comment(s)…`);
 
   await Promise.all(

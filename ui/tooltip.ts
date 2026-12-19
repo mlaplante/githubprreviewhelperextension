@@ -42,11 +42,17 @@ export class Tooltip {
     // Header
     const header = document.createElement('div');
     header.className = 'cra-tooltip__header';
-    header.innerHTML = `
-      <span class="cra-severity-icon">${icon}</span>
-      <strong>${this.result.ruleName}</strong>
-      <span class="cra-rule-id">${this.result.ruleId}</span>
-    `;
+    // Built with textContent: rule names and ids can come from user-defined
+    // custom rules in settings, so they must never be parsed as HTML.
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'cra-severity-icon';
+    iconSpan.textContent = icon;
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = this.result.ruleName;
+    const idSpan = document.createElement('span');
+    idSpan.className = 'cra-rule-id';
+    idSpan.textContent = this.result.ruleId;
+    header.append(iconSpan, ' ', nameEl, ' ', idSpan);
 
     // Body
     const body = document.createElement('div');
