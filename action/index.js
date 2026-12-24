@@ -62,7 +62,7 @@ function buildComment(fileResults, summary) {
     );
     for (const issue of file.results) {
       const icon = SEVERITY_ICON[issue.severity] ?? '';
-      const msg = issue.message.replace(/\|/g, '\\|');
+      const msg = issue.message.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
       lines.push(
         `| ${issue.lineNumber} | ${icon} ${issue.severity} | \`${issue.ruleId}\` | ${msg} |`,
       );
